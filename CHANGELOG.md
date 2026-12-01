@@ -14,6 +14,10 @@ All notable changes to this repository are recorded here. The format follows
 
 ### Changed
 
+- The publish workflow calls the shared `moon-publish.yml` of `Luna-Flow/.github`
+  at `@v1`, with a `dry_run` input, and no longer passes `--frozen` to
+  `moon publish`, which failed the re-check of the extracted package. The
+  issue templates are removed; the organisation default applies.
 - Verified with `moon 0.1.20261104` and `moonc v0.10.20`; no source change was needed.
 - Require MoonBit `moonc` 0.10: blackbox tests qualify names from the package
   under test (`@luna-template.hello()`), and the contribution guide describes

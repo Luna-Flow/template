@@ -1,10 +1,11 @@
 # template
 
 This repository, with the MoonBit module `Luna-Flow/luna-template`, is the
-starter repository for Luna-Flow MoonBit libraries. It provides the manifests, `justfile`, CI, publishing workflow,
-issue templates and documentation layout that every Luna-Flow repository
-shares, together with one small package, so a repository created from it
-builds, tests and passes the documentation check on its first commit.
+starter repository for Luna-Flow MoonBit libraries. It provides the
+manifests, `justfile`, CI, a caller of the organisation's publish workflow and
+the documentation layout that every Luna-Flow repository shares, together with
+one small package, so a repository created from it builds, tests and passes
+the documentation check on its first commit.
 
 ## The sample package
 
@@ -83,15 +84,22 @@ pull request.
 
 ## Publishing
 
-Publishing is handled by `.github/workflows/publish.yml`:
+Publishing is handled by `.github/workflows/publish.yml`, a short caller of
+the shared workflow `moon-publish.yml` in
+[Luna-Flow/.github](https://github.com/Luna-Flow/.github), pinned at `@v1`:
 
 1. Set `version` in `moon.mod` to the exact version to publish.
 2. Run `just ready`.
 3. Trigger the `publish-package` workflow manually.
-4. Enter the exact `moon.mod` version as `release_version`.
+4. Enter the exact `moon.mod` version as `release_version`. Tick `dry_run` to
+   stop after `moon publish --dry-run`.
 
-The workflow validates the version, checks the package with frozen
-dependencies, and publishes it with `moon publish --frozen`.
+The shared workflow validates the version, builds, checks and tests the
+package with frozen dependencies, and publishes it with `moon publish`.
+
+Issue templates come from the organisation default in `Luna-Flow/.github`;
+a repository keeps no `.github/ISSUE_TEMPLATE/` of its own unless it needs
+different templates.
 
 ## Contributing
 
